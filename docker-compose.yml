@@ -1,0 +1,38 @@
+# Tres servicios: la app (PHP + Apache), la base de datos y phpMyAdmin para verla.
+services:
+  app:
+    build: ./docker
+    ports:
+      - "8080:80"            # http://localhost:8080
+    volumes:
+      - ./:/var/www/html     # tu carpeta del proyecto, montada dentro del contenedor
+      - vendor:/var/www/html/vendor        # vendor/ vive en Docker (más rápido y fuera de OneDrive)
+      - wp-core:/var/www/html/htdocs/cms   # igual el núcleo de WordPress
+    depends_on:
+      - db
+
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_DATABASE: taller
+      MARIADB_USER: taller
+      MARIADB_PASSWORD: taller
+      MARIADB_ROOT_PASSWORD: root
+    volumes:
+      - db-data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    ports:
+      - "8081:80"            # http://localhost:8081
+    environment:
+      PMA_HOST: db
+      PMA_USER: taller
+      PMA_PASSWORD: taller
+    depends_on:
+      - db
+
+volumes:
+  vendor:
+  wp-core:
+  db-data:
