@@ -1,15 +1,22 @@
 {{--
-    Componente <x-boton>
-    Uso: <x-boton href="#contacto">Escríbenos</x-boton>
-         <x-boton href="..." variante="secundario">...</x-boton>
+    <x-boton href="#orden">Pedir cotización</x-boton>
+    <x-boton variante="secundario" icono="phone" href="tel:...">Llamar</x-boton>
+    <x-boton tipo="submit">Enviar</x-boton>   (sin href se dibuja un <button>)
 
-    @props declara los "parámetros" del componente y sus valores por defecto.
-    $slot es lo que va entre la etiqueta de apertura y la de cierre.
-    $attributes son los demás atributos HTML (class, target...), que se
-    mezclan con merge().
+    Variantes: primario (tinta azul), secundario (borde impreso), enlace.
 --}}
-@props(['href' => '#', 'variante' => 'primario'])
+@props(['href' => null, 'variante' => 'primario', 'icono' => null, 'tipo' => 'button'])
 
-<a href="{{ $href }}" {{ $attributes->merge(['class' => 'boton boton--'.$variante]) }}>
-    {{ $slot }}
-</a>
+@php($clases = 'boton boton--'.$variante)
+
+@if($href)
+    <a href="{{ $href }}" {{ $attributes->merge(['class' => $clases]) }}>
+        @if($icono)<x-icono :nombre="$icono" :tamano="18" />@endif
+        <span>{{ $slot }}</span>
+    </a>
+@else
+    <button type="{{ $tipo }}" {{ $attributes->merge(['class' => $clases]) }}>
+        @if($icono)<x-icono :nombre="$icono" :tamano="18" />@endif
+        <span>{{ $slot }}</span>
+    </button>
+@endif

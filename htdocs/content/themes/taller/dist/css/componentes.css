@@ -1,0 +1,160 @@
+/* ==========================================================================
+   3. COMPONENTES: cada bloque corresponde a un componente Blade
+      de views/components/ (x-boton, x-campo, x-opcion, x-sello, x-seccion...)
+   ========================================================================== */
+
+/* --- x-boton ------------------------------------------------------------- */
+.boton {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--e-2);
+    min-height: 2.75rem; padding: var(--e-3) var(--e-5);
+    font: 700 var(--t-m)/1 var(--letra-impresa);
+    font-stretch: 88%;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    border: 2px solid transparent; border-radius: var(--radio);
+    cursor: pointer;
+    transition: background var(--rapido), color var(--rapido), border-color var(--rapido), transform var(--rapido) var(--salida);
+}
+.boton:active { transform: translateY(1px); }
+.boton--primario { background: var(--tinta-azul); color: #fff; }
+.boton--primario:hover { background: var(--tinta-azul-osc); color: #fff; }
+.boton--secundario { background: transparent; color: var(--tinta-impresa); border-color: var(--tinta-impresa); }
+.boton--secundario:hover { background: var(--tinta-impresa); color: var(--papel); }
+.boton--enlace { padding-inline: 0; color: var(--tinta-azul); text-decoration: underline; }
+.boton[disabled], .boton[aria-busy="true"] { opacity: .55; cursor: progress; }
+
+/* --- x-sello ------------------------------------------------------------- */
+.sello {
+    --c: var(--sello);
+    display: inline-block;
+    padding: var(--e-2) var(--e-4);
+    border: 3px double var(--c);
+    color: var(--c);
+    font: 800 var(--t-s)/1.1 var(--letra-impresa);
+    font-stretch: 70%;
+    letter-spacing: 0.08em; text-transform: uppercase; text-align: center;
+    transform: rotate(-8deg);
+    mix-blend-mode: multiply;
+    /* tinta irregular: la máscara "come" un poco del sello */
+    -webkit-mask: radial-gradient(circle at 30% 40%, #000 60%, rgb(0 0 0 / .78) 61%) ;
+            mask: radial-gradient(circle at 30% 40%, #000 60%, rgb(0 0 0 / .78) 61%);
+}
+.sello--azul { --c: var(--tinta-azul); }
+
+/* --- x-campo: casilla de formulario impreso -------------------------------- */
+.campo {
+    display: flex; flex-direction: column; gap: var(--e-1);
+    margin: 0; min-width: 0;
+    padding: var(--e-2) var(--e-3) var(--e-3);
+    border: var(--borde-celda);
+    margin: -0.5px;   /* las celdas comparten borde, como en el papel */
+    min-inline-size: 0;
+    background: var(--papel);
+}
+.campo__etiqueta {
+    padding: 0; float: none; width: 100%;
+    font: 700 var(--t-xs)/1.2 var(--letra-impresa);
+    font-stretch: var(--ancho-condensado);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--tinta-gris);
+}
+.campo__tinta {
+    width: 100%;
+    border: 0; padding: 0; background: transparent;
+    font: 400 1.35rem/1.6 var(--letra-mano);
+    color: var(--tinta-azul);
+}
+.campo__tinta::placeholder { font-family: var(--letra-impresa); font-size: var(--t-s); color: color-mix(in srgb, var(--tinta-gris) 70%, transparent); }
+.campo__tinta:focus { outline: none; }
+.campo:focus-within { background: #fffdf6; box-shadow: inset 0 0 0 2px var(--tinta-azul); }
+.campo__tinta--placa { font: 500 1.35rem/1.6 var(--letra-folio); text-transform: uppercase; letter-spacing: 0.12em; }
+.campo--area .campo__tinta {
+    resize: vertical; min-height: 6.4rem;
+    /* renglones de cuaderno alineados con el interlineado de la letra a mano */
+    background: repeating-linear-gradient(transparent 0 calc(2.16rem - 1px), var(--renglon) calc(2.16rem - 1px) 2.16rem);
+    line-height: 2.16rem;
+}
+.campo__ayuda { font-size: var(--t-xs); color: var(--tinta-gris); }
+.campo__error { font: 700 var(--t-s)/1.3 var(--letra-impresa); color: var(--sello); }
+.campo[data-error] { background: color-mix(in srgb, var(--sello) 7%, var(--papel)); }
+.campo[data-error] .campo__etiqueta { color: var(--sello); }
+
+/* --- x-opcion: casilla para marcar con X ----------------------------------- */
+.opcion {
+    position: relative;
+    display: inline-flex; align-items: center; gap: var(--e-2);
+    padding: var(--e-2) var(--e-3);
+    cursor: pointer; user-select: none;
+    font-weight: 600;
+}
+.opcion input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opcion__casilla {
+    position: relative; flex: none;
+    width: 1.35rem; height: 1.35rem;
+    border: 1.5px solid var(--tinta-impresa); background: var(--papel);
+}
+/* la X de tinta: dos trazos que se "dibujan" al marcar */
+.opcion__casilla::before, .opcion__casilla::after {
+    content: ""; position: absolute; left: 50%; top: 50%;
+    width: 140%; height: 2.5px; border-radius: 2px;
+    background: var(--tinta-azul);
+    transform: translate(-50%, -50%) rotate(45deg) scaleX(0);
+    transition: transform var(--medio) var(--salida);
+}
+.opcion__casilla::after { transform: translate(-50%, -50%) rotate(-45deg) scaleX(0); transition-delay: 60ms; }
+input:checked + .opcion__casilla::before { transform: translate(-50%, -50%) rotate(45deg) scaleX(1); }
+input:checked + .opcion__casilla::after  { transform: translate(-50%, -50%) rotate(-45deg) scaleX(1); }
+input:focus-visible + .opcion__casilla { outline: 2px solid var(--tinta-azul); outline-offset: 3px; }
+.opcion:hover .opcion__casilla { background: #fff; }
+
+/* --- x-seccion: hoja con banda de encabezado ------------------------------- */
+.seccion { padding: var(--e-8) var(--e-4); }
+.seccion--papel { background: var(--papel); }
+.seccion--copia { background: var(--papel-copia); }
+.seccion--mesa  { background: var(--mesa); color: var(--papel); }
+.hoja { max-width: var(--ancho-hoja); margin-inline: auto; }
+.hoja__banda {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--e-2) var(--e-5);
+    padding-bottom: var(--e-3); margin-bottom: var(--e-6);
+    border-bottom: 3px solid currentColor;
+}
+.hoja__banda h2 {
+    font-size: var(--t-xl); font-weight: 850; font-stretch: var(--ancho-condensado);
+    text-transform: uppercase; letter-spacing: 0.01em;
+}
+.hoja__banda p { color: var(--tinta-gris); font-size: var(--t-m); }
+
+/* --- x-renglon-servicio ---------------------------------------------------- */
+.renglones { list-style: none; margin: 0; padding: 0; border-top: var(--borde-celda); }
+.renglon[hidden] { display: none; }
+.renglon__fila {
+    display: grid; align-items: center; gap: var(--e-1) var(--e-4);
+    grid-template-columns: auto auto 1fr auto;
+    grid-template-areas: "casilla icono titulo para" ". . detalle detalle";
+    padding: var(--e-4) var(--e-2);
+    border-bottom: var(--borde-celda);
+    cursor: pointer;
+    transition: background var(--rapido);
+}
+.renglon__fila:hover { background: #fffdf6; }
+.renglon__check { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.renglon__fila .opcion__casilla { grid-area: casilla; }
+.renglon__icono { grid-area: icono; color: var(--tinta-gris); }
+.renglon__titulo { grid-area: titulo; font-size: var(--t-l); font-weight: 700; font-stretch: 90%; }
+.renglon__detalle { grid-area: detalle; color: var(--tinta-gris); max-width: 62ch; }
+.renglon__para {
+    grid-area: para; justify-self: end;
+    font: 500 var(--t-xs)/1 var(--letra-folio); letter-spacing: 0.06em; text-transform: uppercase;
+    padding: var(--e-1) var(--e-2); border: 1px solid currentColor; color: var(--tinta-gris);
+}
+.renglon__para--carro { color: var(--marca-carro); }
+.renglon__para--moto { color: var(--marca-moto); }
+.renglon__check:checked ~ .renglon__titulo { color: var(--tinta-azul); }
+.renglon__check:checked ~ .renglon__icono { color: var(--tinta-azul); }
+.renglon__check:focus-visible + .opcion__casilla { outline: 2px solid var(--tinta-azul); outline-offset: 3px; }
+@media (min-width: 52rem) {
+    .renglon__fila {
+        grid-template-columns: auto auto 19rem 1fr 9.5rem;
+        grid-template-areas: "casilla icono titulo detalle para";
+    }
+}

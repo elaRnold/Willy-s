@@ -1,5 +1,7 @@
 # Etapa 2: tema, layouts y componentes Blade (landing del taller)
 
+> Nota: después de esta etapa rediseñamos todo con el sistema "Orden de trabajo" ([03-sistema-de-diseno.md](03-sistema-de-diseno.md)). `tarjeta-servicio` y `taller.css` se reemplazaron por `renglon-servicio` y los CSS por capas; los conceptos de esta guía siguen igual.
+
 Abre http://localhost:8080: ahora ves la landing del taller en vez de la
 bienvenida de Themosis. Todo vive en el tema `htdocs/content/themes/taller/`.
 

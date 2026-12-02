@@ -17,3 +17,10 @@ Route::get('/', function () {
         'taller' => $theme->config('taller'),
     ]);
 });
+
+// Guía viva del sistema de diseño: muestra tokens y componentes en sus estados
+Route::get('sistema-de-diseno', function () {
+    return view('pages.sistema', [
+        'taller' => app('wp.theme')->config('taller'),
+    ]);
+});
