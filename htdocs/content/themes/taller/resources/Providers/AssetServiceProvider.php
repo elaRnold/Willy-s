@@ -23,8 +23,9 @@ class AssetServiceProvider extends ServiceProvider
         /** @var ThemeManager $theme */
         $theme = $this->app->make('wp.theme');
 
-        Asset::add('theme_styles', 'css/theme.css', [], $theme->getHeader('version'))->to('front');
-        Asset::add('theme_woo', 'css/woocommerce.css', ['theme_styles'], $theme->getHeader('version'))->to('front');
-        Asset::add('theme_js', 'js/theme.min.js', [], $theme->getHeader('version'))->to('front');
+        // Estilos y JS propios del taller (archivos en dist/, sin compilar).
+        // ->to('front') significa: cargarlos solo en el sitio público, no en el admin.
+        Asset::add('taller_css', 'css/taller.css', [], $theme->getHeader('version'))->to('front');
+        Asset::add('taller_js', 'js/taller.js', [], $theme->getHeader('version'), true)->to('front');
     }
 }

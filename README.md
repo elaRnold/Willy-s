@@ -6,7 +6,7 @@ Proyecto de aprendizaje: un sitio para un taller de carros y motos, hecho con
 ## Etapas
 
 1. Instalar Themosis con Docker y entender su estructura  ← [docs/01-instalacion.md](docs/01-instalacion.md)
-2. Tema con layouts y componentes Blade, incluida la landing del taller
+2. Tema con layouts y componentes Blade, incluida la landing del taller  ← [docs/02-tema-blade.md](docs/02-tema-blade.md)
 3. Tipo de contenido **Vehículo** (carro o moto, marca, precio, motor)
 4. Rutas y controladores para el listado (filtrable) y la ficha
 5. Formulario de contacto con validación
